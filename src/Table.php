@@ -2,6 +2,8 @@
 
 namespace Datatable;
 
+use Model\Common;
+
 class Table
 {
     public $rows;
@@ -9,6 +11,7 @@ class Table
     public $tbodyProp;
     public $theadProp;
     public $widthcolums;
+    public $colums;
     public $classname;
     public $columns;
     public $hasActions;
@@ -117,6 +120,23 @@ class Table
             $thear .= $key . ' = "' . $value . '" ';
         }
         $this->theadProp = $thear;
+        $_colums = $table["colums"] ?? [];
+        // Common::var_dump($_colums);
+        if ($_colums) {
+            $th = [];
+            foreach ($_colums as $key => $value) {
+                $_th = "";
+                foreach ($value as $k => $v) {
+                    $_th .= $k . ' = "' . $v . '" ';
+                }
+                $th[$key] = $_th;
+            }
+            // var_dump($th);
+
+            $this->colums = $th;
+        }
+        // Common::var_dump($this->colums);
+
     }
 
     public function RenderHtml()
@@ -128,12 +148,17 @@ class Table
                 <tr>
                     <?php
                     $colIndex = 0;
+
                     foreach ($this->GetColumns() as $key => $title) {
+
                         ?>
                         <th <?php
                         echo isset($this->widthcolums[$colIndex]) ?
                             "style='width:" . $this->widthcolums[$colIndex] . "'"
-                            : "" ?>>
+                            : "";
+                        echo " ";
+                        echo isset($this->colums[$colIndex]) ? $this->colums[$colIndex] : "";
+                        ?>>
                             <?php echo $title; ?>
                         </th>
                         <?php
